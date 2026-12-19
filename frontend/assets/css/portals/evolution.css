@@ -1,0 +1,62 @@
+/* Portal additions inherit the app's theme, surfaces, buttons and typography. */
+.ev,.ev *,.ev-grid>* {min-width:0;overflow-wrap:anywhere}
+.ev {line-height:1.55;font-size:14px;max-width:100%}
+.ev.panel {margin-bottom:20px}
+.ev h2 {font-size:1.18rem;line-height:1.4}
+.ev h3 {font-size:1rem;margin:14px 0 5px}
+.ev p,.ev-note p {color:var(--text-secondary);margin:6px 0;white-space:pre-line}
+.ev small {display:block;font-size:12px;color:var(--text-secondary);margin:4px 0}
+.ev-row,.ev-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ev-row {justify-content:space-between;gap:14px}
+.ev-row,.ev article {padding:14px 0;border-bottom:1px solid var(--border-color)}
+.ev-row>div:first-child {flex:1 1 165px}
+.ev-actions .btn,.ev .btn {white-space:normal;height:auto;max-width:100%}
+.ev-actions input.input,.ev-actions select.select {width:auto;flex:1 1 170px}
+.ev-actions input.input {flex-grow:3}
+.ev-grid,.ev-metrics {display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.ev-metrics {grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:8px;margin:12px 0}
+.ev-note,.ev-metrics>div {padding:14px;border:1px solid var(--border-color);background:var(--bg-surface-2);border-radius:14px}
+.ev-note {margin:12px 0;font-size:13px;line-height:1.55}
+.ev-metrics b {font-size:1.16rem;font-variant-numeric:tabular-nums}
+.ev-metrics small {margin:0}
+.ev-field {display:grid;gap:6px;margin:12px 0;font-size:14px;font-weight:600}
+.ev-field input,.ev-field textarea,.ev-field select {min-width:0;max-width:100%;width:100%;font-weight:400}
+.ev form,.ev summary,.ev .ev-actions {margin:12px 0}
+.ev summary {cursor:pointer;font-weight:700}
+.ev progress {accent-color:var(--primary,#325E9E);width:100%}
+.ev a:not(.btn){color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ev-scroll {overflow-x:auto;max-width:100%}
+.ev table {width:100%;white-space:nowrap;border-collapse:collapse}
+.ev td,.ev th {text-align:left;padding:10px;border-bottom:1px solid var(--border-color)}
+.modal-box:has(.ev),.modal-box:has(#startupWizardForm){max-height:90dvh;overflow:auto;width:min(680px,94vw);max-width:94vw}
+#wizardTabs {overflow-x:auto;max-width:100%}
+#wizardTabs button {flex-shrink:0}
+@media(max-width:660px){
+  .ev.panel,.ev-grid .panel{padding:15px}
+  .page-header:has(.ev-actions),.page-header:has(+ .ev){display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+  .ev-row{gap:4px}
+  .ev-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ev-actions{gap:7px}
+  .ev .ev-actions .btn{flex:1 1 auto}
+  #startupWizardForm .grid,#startupCreateForm .grid{grid-template-columns:1fr}
+}
+
+.ev-sidebar {display:none}
+@media(min-width:901px){
+  html body .app{grid-template-columns:268px minmax(0,1fr)!important;transition:grid-template-columns .28s ease}
+  html body .app.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)!important}
+  html body .app #appSidebar{width:100%!important;position:sticky;top:0;height:100dvh;box-shadow:none;overflow-x:hidden}
+  #appSidebar .nav-item,#appSidebar .sb-tool-btn{white-space:nowrap}
+  .app:not(.sidebar-collapsed) #appSidebar :is(.nav-item,.sb-tool-btn,.sb-side-brand-home,.sb-rail-profile-trigger){animation:evShow .28s ease}
+  .app .topbar button.ev-sidebar{display:inline-grid;place-items:center;flex:0 0 38px;height:38px;color:inherit;border:1px solid var(--border-color);background:var(--bg-surface-2);border-radius:12px;cursor:pointer}
+  .app .admin-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@keyframes evShow{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html body .app{transition:none}}
+html[data-theme] body :is(.app,.modal-box) .pill.success{background:#E2EAF6!important;color:#1E385D!important;border-color:#97B4DE!important}
+html[data-theme] body :is(.app,.modal-box) .pill.danger{background:#E8EFF8!important;color:#2B5289!important;border-color:#B8CCE9!important}
+html[data-theme] body :is(.app,.modal-box) .pill.warning{background:#B8CCE8!important;color:#1C3457!important;border-color:#497DC6!important}
+
+#appSidebar .nav-item:hover,#appSidebar .sb-tool-btn:hover{transform:none!important;box-shadow:none!important}
+#appSidebar .nav-item:not(.is-active):hover,#appSidebar .sb-tool-btn:hover{background:transparent!important}
+#appSidebar .nav-item:focus-visible,#appSidebar .sb-tool-btn:focus-visible,.ev-sidebar:focus-visible{outline:2px solid currentColor;outline-offset:-3px}

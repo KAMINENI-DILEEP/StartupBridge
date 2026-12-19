@@ -1,0 +1,25 @@
+/* Shared interactions, keyboard navigation and assessment feedback */
+:root { --action:#325E9E; --line-soft:#7D899B36; --positive:#1F3A61; --warning:#254676 }
+body :is(.btn,button,.nav-item,.input,summary) {
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .16s ease;
+}
+body .btn:enabled:active {transform:translateY(1px)}
+body button:disabled {cursor:not-allowed;opacity:.58;box-shadow:none}
+body :is(button,a,input,select,textarea,summary):focus-visible {outline:3px solid var(--action);outline-offset:3px}
+.sb-face{width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
+.avatar .sb-face{width:100%;height:100%;margin:0}
+.name-feedback{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem;margin-top:8px}
+[data-band=good]{--tone:var(--positive)}
+[data-band=fair],[data-band=work]{--tone:var(--warning)}
+[data-band=early]{--tone:var(--action)}
+.name-feedback,.sb-result,.sb-parts .cp-part strong{color:var(--tone,inherit)}
+.sb-result{margin:16px 0;padding:16px 20px;background:color-mix(in srgb,currentColor 7%,transparent);border-left:4px solid;border-radius:10px;line-height:1.6}
+.sb-result strong{font-size:1.4rem;margin-right:12px}
+.sb-parts{display:grid;gap:12px;margin-block:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sb-parts .cp-part{border:1px solid var(--line-soft);padding:18px;border-radius:16px;margin:0;overflow-wrap:anywhere;line-height:1.55}
+.sb-parts .cp-part:last-child:nth-child(odd){grid-column:1/-1}
+.sb-parts svg{width:18px;height:18px;vertical-align:middle;margin-right:4px}
+.sb-parts progress{accent-color:var(--tone);width:100%}
+.sb-parts small{display:block;border-top:1px solid var(--line-soft);padding-top:10px}
+@media(max-width:900px){.sb-parts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

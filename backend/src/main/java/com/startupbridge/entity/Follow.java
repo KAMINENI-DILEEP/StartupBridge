@@ -1,0 +1,3 @@
+package com.startupbridge.entity;
+import jakarta.persistence.*; import java.time.Instant;
+@Entity @Table(name="follows",uniqueConstraints=@UniqueConstraint(columnNames={"user_id","startup_id","investor_id"})) public class Follow { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; @ManyToOne(optional=false) User user; @ManyToOne Startup startup; @ManyToOne User investor; Instant createdAt=Instant.now(); public Long getId(){return id;} public User getUser(){return user;} public Startup getStartup(){return startup;} public User getInvestor(){return investor;} public void setUser(User v){user=v;} public void setStartup(Startup v){startup=v;} public void setInvestor(User v){investor=v;} }

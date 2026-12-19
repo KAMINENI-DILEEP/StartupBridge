@@ -1,0 +1,145 @@
+CREATE TABLE IF NOT EXISTS sb_reviews (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, sid BIGINT NOT NULL, revision INT NOT NULL,
+ snapshot LONGTEXT NOT NULL, phase VARCHAR(24) NOT NULL DEFAULT 'QUEUED',
+ score INT, analysis LONGTEXT, reason TEXT, appeal TEXT, attachment MEDIUMBLOB,
+ appeal_state VARCHAR(24), created TIMESTAMP DEFAULT CURRENT_TIMESTAMP, touched TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(sid,revision), INDEX(phase,touched), FOREIGN KEY(sid) REFERENCES startups(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS sb_decisions (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, rid BIGINT NOT NULL, verdict VARCHAR(24) NOT NULL,
+ actor VARCHAR(45) NOT NULL, reason TEXT, report LONGTEXT NOT NULL, delivery VARCHAR(24) NOT NULL,
+ created TIMESTAMP DEFAULT CURRENT_TIMESTAMP, touched TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ INDEX(delivery,touched), FOREIGN KEY(rid) REFERENCES sb_reviews(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS sb_views (
+ sid BIGINT NOT NULL, viewer BIGINT NOT NULL, hits INT NOT NULL DEFAULT 1, PRIMARY KEY(sid,viewer),
+ FOREIGN KEY(sid) REFERENCES startups(id) ON DELETE CASCADE, FOREIGN KEY(viewer) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS sb_watch (
+ sid BIGINT NOT NULL, viewer BIGINT NOT NULL, threshold BIGINT, reached BOOLEAN DEFAULT FALSE,
+ change_alerts BOOLEAN DEFAULT TRUE, PRIMARY KEY(sid,viewer),
+ FOREIGN KEY(sid) REFERENCES startups(id) ON DELETE CASCADE, FOREIGN KEY(viewer) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS sb_terms (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, request_id BIGINT NOT NULL, author BIGINT NOT NULL,
+ amount BIGINT NOT NULL, equity DECIMAL(8,4) NOT NULL, message VARCHAR(2000),
+ created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(request_id) REFERENCES investment_requests(id) ON DELETE CASCADE,
+ FOREIGN KEY(author) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS campus_profile(uid BIGINT PRIMARY KEY, college VARCHAR(160) NOT NULL, department VARCHAR(100), academic VARCHAR(50), skills VARCHAR(500), interests VARCHAR(500), linkedin VARCHAR(300), github VARCHAR(300));
+CREATE TABLE IF NOT EXISTS campus_idea(id BIGINT AUTO_INCREMENT PRIMARY KEY, owner_id BIGINT NOT NULL,title VARCHAR(160),sector VARCHAR(100),details TEXT, skills VARCHAR(500), visibility VARCHAR(20), sid BIGINT UNIQUE, created TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS campus_team(idea BIGINT, uid BIGINT, kind VARCHAR(20), job VARCHAR(80), consent BOOLEAN DEFAULT FALSE, PRIMARY KEY(idea,uid));
+CREATE TABLE IF NOT EXISTS campus_chat(id BIGINT AUTO_INCREMENT PRIMARY KEY,idea BIGINT,author BIGINT,recipient BIGINT,body TEXT,filename VARCHAR(160),attachment MEDIUMBLOB,created TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX(idea,id));
+CREATE TABLE IF NOT EXISTS campus_test(id BIGINT AUTO_INCREMENT PRIMARY KEY,project BIGINT,author BIGINT,brief TEXT,challenge TEXT,evidence MEDIUMTEXT, digest CHAR(64), outcome MEDIUMTEXT,total INT,flagged BOOLEAN DEFAULT FALSE,decision VARCHAR(30),created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(project,id),INDEX(digest));
+CREATE TABLE IF NOT EXISTS campus_log(id BIGINT AUTO_INCREMENT PRIMARY KEY,test_id BIGINT,actor BIGINT,action_name VARCHAR(30),note TEXT,created TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS campus_mail(id BIGINT AUTO_INCREMENT PRIMARY KEY,uid BIGINT,body TEXT,test_id BIGINT,delivery VARCHAR(20) DEFAULT 'QUEUED',created TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS campus_plan(project BIGINT PRIMARY KEY,brief MEDIUMTEXT,plan TEXT);
+CREATE TABLE IF NOT EXISTS campus_upgrade_request(
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ uid BIGINT NOT NULL,
+ status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+ performance MEDIUMTEXT NOT NULL,
+ ai_analysis MEDIUMTEXT NOT NULL,
+ decision_reason TEXT,
+ created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ reviewed_at TIMESTAMP NULL,
+ reviewed_by BIGINT NULL,
+ INDEX(uid,id), INDEX(status,id),
+ CONSTRAINT fk_campus_upgrade_uid FOREIGN KEY(uid) REFERENCES users(id) ON DELETE CASCADE,
+ CONSTRAINT fk_campus_upgrade_reviewer FOREIGN KEY(reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS sb_upgrade_decline_reset (
+ request_id BIGINT PRIMARY KEY,
+ reset_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_sb_decline_reset_request FOREIGN KEY(request_id) REFERENCES campus_upgrade_request(id) ON DELETE CASCADE
+);
+-- Existing declines have no response timestamp. Start their new cycle at migration.
+INSERT IGNORE INTO sb_upgrade_decline_reset(request_id)
+ SELECT id FROM campus_upgrade_request WHERE status='DECLINED';
+
+CREATE TABLE IF NOT EXISTS student_identity (
+ uid BIGINT PRIMARY KEY, institution VARCHAR(32) NOT NULL, roll_no VARCHAR(48) NOT NULL,
+ department VARCHAR(100) NOT NULL, grad_year INT NOT NULL, outcome VARCHAR(16) NOT NULL,
+ reason VARCHAR(350) NOT NULL, verified_key VARCHAR(90) UNIQUE,
+ ticket VARCHAR(80) UNIQUE, front_image MEDIUMBLOB, back_image MEDIUMBLOB,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(uid) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS sb_title_lock (id INT PRIMARY KEY);
+INSERT IGNORE INTO sb_title_lock VALUES(1);
+CREATE TABLE IF NOT EXISTS sb_portrait(uid BIGINT PRIMARY KEY,photo MEDIUMTEXT, FOREIGN KEY(uid) REFERENCES users(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS sb_evidence(test_id BIGINT PRIMARY KEY, pdf MEDIUMBLOB, FOREIGN KEY(test_id) REFERENCES campus_test(id) ON DELETE CASCADE);
+
+CREATE TABLE IF NOT EXISTS sb_assistant_log (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, admin_id BIGINT NOT NULL, scope VARCHAR(24) NOT NULL,
+ ref_no VARCHAR(80) NOT NULL, intent VARCHAR(40), note TEXT, response TEXT,
+ created TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX(scope,ref_no)
+);
+
+CREATE TABLE IF NOT EXISTS sb_ticket_seq(day_key CHAR(8) PRIMARY KEY, last_no BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS sb_departure(ticket VARCHAR(32) PRIMARY KEY,uid BIGINT NOT NULL,state VARCHAR(16) NOT NULL,reason TEXT,decision TEXT,created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(uid,state));
+CREATE TABLE IF NOT EXISTS sb_practice(id BIGINT AUTO_INCREMENT PRIMARY KEY,project BIGINT,author BIGINT,challenge TEXT,outcome MEDIUMTEXT,created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(author,project));
+
+-- Persistent per-email recovery limits survive restarts and device changes.
+CREATE TABLE IF NOT EXISTS sb_password_recovery (
+ email_key CHAR(64) PRIMARY KEY,
+ sent1 BIGINT NOT NULL DEFAULT 0, sent2 BIGINT NOT NULL DEFAULT 0, sent3 BIGINT NOT NULL DEFAULT 0,
+ code_hash VARCHAR(100), credential_hash CHAR(64), expires_at BIGINT NOT NULL DEFAULT 0,
+ attempts INT NOT NULL DEFAULT 0
+);
+
+-- Follow-up messaging metadata; existing message bodies and IDs remain intact.
+CREATE TABLE IF NOT EXISTS sb_campus_message(message_id BIGINT PRIMARY KEY,edited TIMESTAMP NULL,deleted BOOLEAN NOT NULL DEFAULT FALSE,reply_id BIGINT NULL);
+CREATE TABLE IF NOT EXISTS sb_campus_message_user(message_id BIGINT NOT NULL,uid BIGINT NOT NULL,hidden BOOLEAN NOT NULL DEFAULT FALSE,starred BOOLEAN NOT NULL DEFAULT FALSE,reaction VARCHAR(20) CHARACTER SET utf8mb4 NULL,PRIMARY KEY(message_id,uid));
+CREATE TABLE IF NOT EXISTS sb_campus_receipt(message_id BIGINT NOT NULL,uid BIGINT NOT NULL,delivered_at TIMESTAMP NULL,read_at TIMESTAMP NULL,PRIMARY KEY(message_id,uid));
+CREATE TABLE IF NOT EXISTS sb_validation_version(test_id BIGINT PRIMARY KEY,project BIGINT NOT NULL,version_no BIGINT NOT NULL,INDEX(project,version_no));
+
+CREATE TABLE IF NOT EXISTS sb_practice_snapshot(practice_id BIGINT PRIMARY KEY, brief TEXT NOT NULL, evidence MEDIUMTEXT NOT NULL, digest CHAR(64) NOT NULL, pdf MEDIUMBLOB, FOREIGN KEY(practice_id) REFERENCES sb_practice(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS sb_official_attempt(test_id BIGINT PRIMARY KEY, project BIGINT NOT NULL, author BIGINT NOT NULL, practice_id BIGINT NOT NULL, UNIQUE KEY uq_official_practice(practice_id), INDEX ix_attempt_owner(author,project));
+
+-- Optional account email ownership; independent of password recovery.
+CREATE TABLE IF NOT EXISTS sb_schema_marker(name VARCHAR(80) PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS sb_account_email_code (
+ uid BIGINT PRIMARY KEY, email_key CHAR(64), sent1 BIGINT NOT NULL DEFAULT 0, sent2 BIGINT NOT NULL DEFAULT 0, sent3 BIGINT NOT NULL DEFAULT 0,
+ code_hash VARCHAR(100), expires_at BIGINT NOT NULL DEFAULT 0, attempts INT NOT NULL DEFAULT 0,
+ FOREIGN KEY(uid) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS sb_contact_email_change (uid BIGINT PRIMARY KEY, new_email VARCHAR(180), old_key CHAR(64), sent1 BIGINT NOT NULL DEFAULT 0, sent2 BIGINT NOT NULL DEFAULT 0, sent3 BIGINT NOT NULL DEFAULT 0, code_hash VARCHAR(100), expires_at BIGINT NOT NULL DEFAULT 0, attempts INT NOT NULL DEFAULT 0, FOREIGN KEY(uid) REFERENCES users(id) ON DELETE CASCADE);
+
+CREATE TABLE IF NOT EXISTS sb_idea_reference (idea BIGINT PRIMARY KEY, filename VARCHAR(150), content MEDIUMBLOB NOT NULL, FOREIGN KEY(idea) REFERENCES campus_idea(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS sb_chat_seen (uid BIGINT NOT NULL, idea BIGINT NOT NULL, peer BIGINT NOT NULL, last_id BIGINT NOT NULL, PRIMARY KEY(uid,idea,peer), FOREIGN KEY(uid) REFERENCES users(id) ON DELETE CASCADE, FOREIGN KEY(idea) REFERENCES campus_idea(id) ON DELETE CASCADE);
+
+-- Readiness v5: additive migration; existing readiness scores and approvals remain unchanged.
+CREATE TABLE IF NOT EXISTS sb_knowledge_verification (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ test_id BIGINT NOT NULL,
+ attempt_no INT NOT NULL,
+ questions MEDIUMTEXT NOT NULL,
+ answers MEDIUMTEXT,
+ result MEDIUMTEXT,
+ status VARCHAR(24) NOT NULL DEFAULT 'OPEN',
+ admin_note VARCHAR(1200),
+ created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ submitted TIMESTAMP NULL,
+ UNIQUE KEY uq_knowledge_attempt(test_id,attempt_no),
+ FOREIGN KEY(test_id) REFERENCES campus_test(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS sb_assessment_setting(setting_key VARCHAR(40) PRIMARY KEY,setting_value INT NOT NULL);
+CREATE TABLE IF NOT EXISTS sb_assessment_setting_audit(id BIGINT AUTO_INCREMENT PRIMARY KEY,admin_id BIGINT NOT NULL,setting_key VARCHAR(40),old_value INT,new_value INT,created TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+
+CREATE TABLE IF NOT EXISTS sb_attempt_extension (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,uid BIGINT NOT NULL,reason VARCHAR(1500) NOT NULL,
+ status VARCHAR(16) NOT NULL,granted INT NOT NULL DEFAULT 0,decision VARCHAR(1200),
+ admin_id BIGINT,created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,reviewed TIMESTAMP NULL,
+ INDEX ix_attempt_extension(uid,status)
+);
+CREATE TABLE IF NOT EXISTS sb_ai_routing (
+ service_name VARCHAR(24) PRIMARY KEY,primary_provider VARCHAR(24) NOT NULL,fallback_provider VARCHAR(24) NOT NULL,
+ admin_id BIGINT NOT NULL,updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

@@ -1,0 +1,3 @@
+package com.startupbridge.entity;
+import jakarta.persistence.*; import java.time.Instant;
+@Entity @Table(name="startup_updates") public class StartupUpdate { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; @ManyToOne(optional=false) Startup startup; @Column(nullable=false,length=2500) String content; Instant createdAt=Instant.now(); public Long getId(){return id;} public Startup getStartup(){return startup;} public String getContent(){return content;} public Instant getCreatedAt(){return createdAt;} public void setStartup(Startup v){startup=v;} public void setContent(String v){content=v;} }

@@ -1,0 +1,279 @@
+.cp-form{display:grid;gap:16px;margin:18px 0;color:var(--text);min-width:0}
+.cp-form label{display:grid;gap:7px;font-weight:600;font-size:14px}
+.cp-form :is(input,textarea,select,label){max-width:100%;min-width:0;width:100%;font-weight:400}
+.cp-form textarea.input{height:auto;min-height:88px;resize:vertical}
+.cp-error{color:#4B7EC6;font-size:14px}.cp-error:empty{display:none}
+.cp-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin:0 0 22px;padding:clamp(20px,3vw,36px);background:radial-gradient(circle at 90% 150%,#325E9D,transparent 48%),linear-gradient(120deg,#1A1D22,#272C33);border-radius:22px;color:white}
+.cp-banner h2{font-size:clamp(23px,3vw,32px);margin:6px 0;color:white}
+.cp-banner p,.cp-banner small{color:#E0E9F5;margin:0}
+.cp-banner small{text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:11px}
+.cp-banner .btn.secondary{background:white;color:#21252B}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:18px;margin:18px 0}
+.cp-grid .panel,.ev .panel.cp-project{padding:24px;border:1px solid var(--border-color)}
+.cp-grid button{text-align:left;cursor:pointer;color:var(--text)}
+.cp-metric strong{display:block;font-size:2rem}
+.cp-grid .ev-actions,.cp-project,.cp-project .ev-actions,.cp-part{margin-top:16px}
+.cp-project summary,.ev details.panel summary{cursor:pointer;font-weight:700;padding:10px 0}
+.cp-part>div{display:flex;justify-content:space-between;gap:12px}
+.cp-part progress{width:100%;accent-color:#254676;height:10px}
+.cp-chat{height:44vh;overflow:auto;margin:16px 0}
+.cp-status{display:inline-block;padding:4px 11px;font-size:12px;border-radius:30px;background:#CBDAEF;color:#1D365A}
+.cp-status:is([data-status=APPROVED],[data-status=ACCEPTED],[data-status=ACTIVE],[data-status=SENT],[data-status=CLEARED],[data-status=SCORED]){background:#D8E3F3;color:#182E4D}
+.cp-status:is([data-status=REJECTED],[data-status=SUSPENDED],[data-status=FAILED]){background:#E8EFF8;color:#2B5289}
+.cp-status[data-status=MODIFY]{background:#DFE8F5;color:#294E83}
+.cp-status:is([data-status=SENDING],[data-status=QUEUED]){background:#E3EBF6;color:#315D9C}
+.app header.topbar{overflow:visible!important;gap:12px!important;display:flex!important;align-items:center}
+.app header.topbar .portal-search{min-width:0;flex:1}
+
+html[data-theme] body #appMain .cp-banner :is(h2,p,small){color:white!important;opacity:1!important;-webkit-text-fill-color:white!important}
+html[data-theme] body #appMain .cp-banner :is(p,small){color:#E7EEF7!important;-webkit-text-fill-color:#E7EEF7!important}
+#appMain .cp-banner{margin-bottom:18px;padding:22px 26px}
+.cp-empty{grid-column:1/-1}
+.cp-empty .btn{margin-top:10px}
+#adminAccountsTabs{display:flex;flex-wrap:wrap;height:auto}
+#adminAccountsContent td{overflow-wrap:anywhere}
+#adminAccountsContent td:last-child>div{flex-wrap:wrap;gap:6px}
+#adminAccountsContent .table{min-width:790px}
+#adminAccountsContent .accounts-controls-bar>*{max-width:100%}
+#appSidebar:has(#profileDropdownMenu.open){overflow:visible!important}
+#appSidebar #profileDropdownWrap #profileDropdownMenu.open{
+ position:absolute!important;top:auto!important;bottom:calc(100% + 8px)!important;
+ left:0!important;right:auto!important;transform:none!important;
+ width:min(282px,calc(100vw - 36px))!important;max-height:calc(100dvh - 104px)!important;
+ overflow-y:auto!important;z-index:99!important;background:var(--bg-surface)!important}
+#appSidebar #profileDropdownWrap .sb-profile-flyout.open{background:var(--bg-surface);width:min(282px,calc(100vw - 36px));transform:none!important}
+@media (min-width:901px){
+ #appSidebar #profileDropdownWrap .profile-submenu-back{display:none!important}
+ #appSidebar #profileDropdownWrap .sb-profile-flyout.open{position:absolute!important;max-height:calc(100dvh - 32px)}
+}
+@media (max-width:900px){
+ #appSidebar #profileDropdownWrap.profile-submenu-open #profileDropdownMenu{display:none!important}
+ #appSidebar #profileDropdownWrap .profile-submenu-back{display:inline-flex!important;align-items:center;gap:8px;margin:0 0 8px}
+ #appSidebar #profileDropdownWrap .sb-profile-flyout.open{bottom:calc(100% + 8px);left:0;right:auto}
+}
+#appSidebar #sidebarFooter{flex-shrink:0}
+@media(max-height:650px){
+ #appSidebar #sidebarFooter .sb-tool-btn{min-height:32px!important;height:32px!important;padding-block:3px!important}
+ #appSidebar #sidebarFooter .sb-rail-tools{gap:2px!important}
+}
+@media(max-width:680px){
+ .app header.topbar{padding-inline:12px!important;gap:6px!important}
+ .app header.topbar .portal-search{display:flex!important;min-width:0!important}
+ .app header.topbar .portal-search input{min-width:0!important;width:100%!important}
+ .cp-grid .panel,.ev .panel.cp-project{padding:16px}
+ #adminAccountsTabs .sub-tab-btn{padding:9px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.app .sidebar,.app .main{transition:none!important}}
+
+/* Pending update: keep the existing sidebar style, but constrain its height to the visible viewport. */
+@media(max-width:900px){
+ html[data-theme] body #app #appSidebar{box-sizing:border-box; height:100vh!important;max-height:100vh!important;display:flex;flex-direction:column;min-height:0;padding-bottom:env(safe-area-inset-bottom,0px)!important}
+ @supports(height:100dvh){html[data-theme] body #app #appSidebar{height:100dvh!important;max-height:100dvh!important}}
+ html[data-theme] body #app #appSidebar > #nav{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
+ html[data-theme] body #app #appSidebar > #sidebarFooter{flex:0 0 auto!important;position:relative!important;display:flex!important;flex-direction:column;overflow:visible!important}
+ html[data-theme] body #app #appSidebar #profileDropdownWrap{display:block!important;flex-shrink:0}
+ html[data-theme] body #app #appSidebar .sb-rail-profile-trigger{display:flex!important;min-height:38px}
+ html[data-theme] body #app #appSidebar .sb-rail-close{display:inline-flex!important}
+}
+.cp-owner-summary{display:flex;gap:8px;align-items:center;margin:6px 0}
+.cp-owner-photo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--border-color)}
+.cp-owner-initial{display:grid;place-items:center;background:var(--bg-surface-2)}
+
+.sb-upgrade-celebration{text-align:center;font-size:2rem;animation:sb-flower-bloom .7s ease-out}
+@keyframes sb-flower-bloom{0%{opacity:0;transform:translateY(-12px) scale(.75)}65%{transform:translateY(3px) scale(1.08)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sb-upgrade-celebration{animation:none}}
+.sb-upgrade-celebration{position:relative;overflow:hidden;isolation:isolate}
+.sb-upgrade-confetti{position:absolute;left:var(--x);top:-8px;width:7px;height:11px;border-radius:2px;background:hsl(var(--hue) 75% 55%);pointer-events:none;animation:sb-confetti-fall 1.5s var(--delay) ease-out both}
+@keyframes sb-confetti-fall{0%{opacity:0;transform:translateY(-12px) rotate(0)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(75px) rotate(400deg)}}
+@media(prefers-reduced-motion:reduce){.sb-upgrade-confetti{display:none;animation:none}}
+
+/* Admin validation requests */
+#appMain .sb-upgrade-requests {
+  padding: 20px 24px;
+}
+#appMain .sb-upgrade-requests h2 {
+  margin: 0 0 14px;
+}
+#appMain .sb-upgrade-requests > p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+#appMain .sb-upgrade-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-color);
+}
+#appMain .sb-upgrade-identity {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#appMain .sb-upgrade-identity small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+#appMain .sb-upgrade-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#appMain .sb-upgrade-actions .btn {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 36px;
+  padding: 7px 13px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+@media (max-width: 1050px) {
+  #appMain .sb-upgrade-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #appMain .sb-upgrade-actions { justify-content: flex-start; }
+}
+@media (max-width: 540px) {
+  #appMain .sb-upgrade-requests { padding: 16px; }
+  #appMain .sb-upgrade-actions .btn { white-space: normal; }
+}
+
+
+/* Entrepreneur approval dialog */
+html[data-theme] body #activeModal.sb-upgrade-overlay > .modal-box {
+  width: min(1050px, 96vw) !important;
+  max-width: min(1050px, 96vw) !important;
+  max-height: 92dvh !important;
+  position: relative !important;
+  z-index: 2 !important;
+  border-radius: 22px !important;
+}
+html[data-theme] body #activeModal.sb-upgrade-overlay .modal-head { display: none !important; }
+html[data-theme] body #activeModal.sb-upgrade-overlay .dialog-body {
+  padding: 0 !important;
+  overflow-y: auto !important;
+}
+#activeModal .sb-upgrade-content { line-height: 1.6; font-size: 15px; }
+#activeModal .sb-upgrade-hero {
+  position: relative;
+  padding: 26px 32px;
+  background: linear-gradient(110deg, #e4f8ec, #edf4ff);
+  color: #172940;
+  border-bottom: 1px solid #d9e5e5;
+}
+#activeModal .sb-upgrade-hero .sb-upgrade-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: #ccefdc;
+  color: #11643e;
+  font-size: 12px;
+  font-weight: 700;
+}
+#activeModal .sb-upgrade-hero h2 {
+  margin: 12px 36px 5px 0;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+  color: #172940;
+}
+#activeModal .sb-upgrade-hero p { margin: 0; color: #40566b; }
+#activeModal .sb-upgrade-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: white;
+  color: #263c53;
+  border: 1px solid #cdd8e4;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+}
+#activeModal .sb-upgrade-body { padding: 22px 32px; }
+#activeModal .sb-upgrade-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+#activeModal #sbUpgradeCountdown {
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#activeModal .sb-upgrade-body h3 { margin: 0 0 12px; font-size: 19px; }
+#activeModal .sb-upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#activeModal .sb-upgrade-grid > div {
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-secondary);
+}
+#activeModal .sb-upgrade-grid b { display: block; color: var(--text-primary); margin-bottom: 4px; }
+#activeModal .sb-upgrade-consent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-2);
+  border-radius: 12px;
+  cursor: pointer;
+}
+#activeModal .sb-upgrade-consent input { width: 20px; height: 20px; flex: none; accent-color: #315b8a; }
+#activeModal .sb-upgrade-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 32px;
+  background: var(--bg-surface-2);
+  border-top: 1px solid var(--border-color);
+}
+#activeModal .sb-upgrade-footer small { color: var(--text-secondary); }
+#activeModal #sbUpgradeError:empty { display: none; }
+#activeModal #sbUpgradeError { color: #dc4545; margin: 12px 0 0; }
+#activeModal .sb-upgrade-particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+#activeModal .sb-upgrade-paper { position: absolute; top: 0; left: 0; opacity: 0; }
+@media(max-width:640px) {
+  html[data-theme] body #activeModal.sb-upgrade-overlay > .modal-box {
+    width: 96vw !important; max-width: 96vw !important;
+  }
+  #activeModal .sb-upgrade-hero, #activeModal .sb-upgrade-body,
+  #activeModal .sb-upgrade-footer { padding: 16px; }
+  #activeModal .sb-upgrade-grid { grid-template-columns: 1fr; }
+  #activeModal .sb-upgrade-footer { flex-direction: column; align-items: stretch; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #activeModal .sb-upgrade-particles { display: none; }
+}
+
+/* Scoped validation status colors; existing student card layout is unchanged. */
+.sb-simple-validation > h2 .cp-status{display:inline-flex!important;width:fit-content!important;max-width:100%;align-self:start;justify-self:start}
+.sb-tone-good{color:#15803d!important;accent-color:#15803d}.sb-tone-warning{color:#b45309!important;accent-color:#b45309}.sb-tone-danger{color:#b91c1c!important;accent-color:#b91c1c}.sb-tone-info{color:#2563eb!important;accent-color:#2563eb}.sb-tone-neutral{color:var(--quiet,#64748b)!important}
+[data-theme=dark] .sb-tone-good{color:#86efac!important}[data-theme=dark] .sb-tone-warning{color:#fcd34d!important}[data-theme=dark] .sb-tone-danger{color:#fca5a5!important}[data-theme=dark] .sb-tone-info{color:#93c5fd!important}
+.sb-vcard progress.sb-tone-good::-webkit-progress-value{background:#15803d}.sb-vcard progress.sb-tone-warning::-webkit-progress-value{background:#b45309}.sb-vcard progress.sb-tone-danger::-webkit-progress-value{background:#b91c1c}
+.sb-ai-config{display:grid;gap:10px;margin-bottom:12px}.sb-ai-config label{display:grid;gap:5px}

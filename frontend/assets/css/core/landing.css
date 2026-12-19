@@ -1,0 +1,40 @@
+html[data-theme] body #app .public-site .hero-title,
+html[data-theme] body #app .hero-title span{
+ background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+ font-weight:800!important;letter-spacing:-.052em!important;line-height:1.09!important
+}
+html[data-theme] body #app .public-site .hero-title span,
+html[data-theme] body #app .hero-grid .hero-tag{color:var(--brand)!important;background:none!important;padding:0!important;border:none!important}
+#app .hero-tag{font-weight:800;letter-spacing:.12em}
+html[data-theme] body #app .hero-grid .hero-subtitle{color:var(--copy)!important;line-height:1.62}
+html[data-theme] body #app .hero-grid .pill{background:var(--rose)!important;color:var(--brand)!important;border:none!important;box-shadow:none!important}
+#app #aiVisual{display:grid;place-items:center;aspect-ratio:520/490;width:100%;height:auto!important;min-height:0;position:relative;background:none!important;box-shadow:none!important;border:none!important}
+#app #aiVisual:before,#app #aiVisual:after{display:none}
+#aiVisual>svg{width:100%;display:block}
+html[data-theme] body #app .public-site .btn:not(.icon-only){
+ border-radius:11px!important;padding:0 18px!important;min-height:44px;align-items:center;justify-content:center;gap:9px;font-weight:700!important;
+ transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease
+}
+html[data-theme] body #app :is(.public-site,.app,.modal-box,.auth-page) .btn.primary,
+html[data-theme] body #app .sb-ref-primary {
+ color:white!important;background:linear-gradient(165deg,#386AB2,#294D81)!important;border:1px solid #2B528A!important;box-shadow:0 5px 14px #325E9E24!important
+}
+html[data-theme] body #app .public-site .btn:is(.secondary,.ghost):not(.icon-only){
+ color:var(--ink)!important;background:var(--paper)!important;border:1px solid var(--edge)!important;box-shadow:0 4px 10px #10151B0b!important
+}
+html[data-theme] body #app .public-site .hero-cta-group .btn.big{min-height:56px;font-size:16px!important;display:inline-flex!important}
+#app .hero-cta-group svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+html[data-theme] body #app #publicNav .nav-item-btn.active{background:none!important;border-radius:0!important;box-shadow:inset 0 -2px var(--brand)!important;color:var(--ink)!important}
+#app .public-site .btn:enabled:hover{transform:translateY(-2px);filter:brightness(1.07)}
+#app .public-site .btn:enabled:active{transform:translateY(0)}
+@media(min-width:1001px){
+ #app .public-main .hero-grid{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:2vw}
+ html[data-theme] body #app .hero-grid .hero-title{font-size:clamp(46px,5.25vw,84px)!important}
+}
+@media(max-width:640px){
+ #app .hero-cta-group .btn{width:100%}
+ #app .hero-grid .hero-title{font-size:clamp(32px,9vw,49px)!important}
+}
+#app #aiVisual{max-width:560px}
+html[data-theme] body #app .public-site .hero-grid .hero-title span{font-size:inherit!important;display:inline}
+html[data-theme] body #app .public-site .hero-grid .hero-tag{font-size:clamp(11px,1.08vw,16px)}

@@ -1,0 +1,96 @@
+.me-page{max-width:1120px;margin:0 auto;display:grid;gap:20px;overflow-wrap:anywhere}
+.me-page *,.me-editor *{min-width:0}
+.me-top,.me-ident,.me-reminder{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.me-top h1{margin:0;font-size:clamp(23px,3vw,32px);letter-spacing:-.035em}
+.me-top .btn,.me-reminder .btn{flex-shrink:0}
+#appMain .me-hero.panel{padding:0!important;overflow:hidden;margin:0}
+.me-cover{height:110px;background:radial-gradient(circle at 82% 65%,transparent 0 65px,#FFFFFF20 66px,transparent 67px 100px,#FFFFFF21 101px,transparent 102px 141px,#FFFFFF1c 142px,transparent 143px),linear-gradient(112deg,#1C232D,#323841 60%,#3360A1)}
+.me-ident{justify-content:flex-start;padding:18px 28px 26px;gap:22px}
+.me-avatar{position:relative;flex:0 0 104px;height:104px;margin-top:-62px;border-radius:50%;border:5px solid var(--bg-surface,#FFFFFF);background:#325E9E;display:grid;place-items:center;color:#FFFFFF;font-size:32px;font-weight:800;overflow:hidden}
+.me-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me-role,.me-panel dt,.me-tags h3{color:var(--text-secondary);font-size:12px;font-weight:700}
+.me-role{text-transform:uppercase;letter-spacing:.12em}
+.me-ident h2{font-size:clamp(21px,2vw,28px);letter-spacing:-.03em;margin:2px 0 5px}
+.me-page p,.me-editor p{margin:0;line-height:1.65;color:var(--text-secondary);font-size:14px}
+.me-page .me-bio{padding:0 28px 24px;white-space:pre-line;max-width:84ch}
+.me-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#appMain .me-page .me-panel{margin:0;padding:24px}
+.me-panel h2{font-size:17px;margin:0 0 6px}
+.me-panel dl{margin:0}
+.me-panel dl>div{display:grid;grid-template-columns:34% 1fr;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--border-color)}
+.me-panel dl>div:last-child{border-bottom:0;padding-bottom:0}
+.me-panel dd{margin:0;font-size:14px;font-weight:600;white-space:pre-line}
+.me-focus{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px}
+.me-tags h3{margin:0 0 10px}
+.me-tags div{display:flex;flex-wrap:wrap;gap:8px}
+.me-tags div>span{padding:6px 12px;font-size:13px;font-weight:600;border:1px solid var(--border-color);border-radius:30px;background:var(--bg-surface-2)}
+.me-reminder{flex-wrap:wrap;padding:24px}
+#activeModal .modal-box:has(.me-editor){width:min(640px,94vw)!important;max-height:90dvh;overflow-y:auto;padding:clamp(18px,4vw,30px)}
+.me-editor .cp-form{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:6px}
+.me-editor .cp-form>:nth-child(n+3){grid-column:1/-1}
+.me-editor .cp-form label{font-weight:600}
+.me-editor .cp-form .btn.primary{box-shadow:none!important}
+.me-editor>.btn{width:100%}
+@media(max-width:600px){
+.me-page{gap:14px}
+.me-cover{height:82px}
+.me-ident{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 18px 20px}
+.me-avatar{flex-basis:82px;width:82px;height:82px;margin-top:-55px;font-size:24px}
+.me-page .me-bio{padding:0 18px 18px}
+.me-editor .cp-form{grid-template-columns:1fr;gap:10px}
+.me-top .btn{padding-inline:13px}
+.me-panel dl>div{grid-template-columns:1fr;gap:5px}
+}
+
+/* Profile cards follow the width available beside the sidebar. */
+.me-page{container-type:inline-size}
+.me-grid>.me-panel:only-child,.me-team{grid-column:1/-1}
+.me-glyph,.me-page .me-panel h2,.me-tags h3,.me-top .btn,.student-profile-locked h3{display:inline-flex;align-items:center;gap:9px}
+.me-glyph{color:#3360A1;justify-content:center;flex:none;vertical-align:middle}
+html[data-theme="dark"] .me-glyph{color:#A1BBE1}
+.me-page .me-panel h2>.me-glyph{width:34px;height:34px;background:#3360A111;border-radius:10px}
+.me-page .me-panel dt .me-glyph{margin-right:7px}
+.me-page .me-panel dt svg,.me-tags svg{width:15px;height:15px}
+.me-hero-tags{padding:17px 28px 22px;border-top:1px solid var(--border-color)}
+.me-hero-tags h3{margin:0 0 9px}
+.me-page .me-panel dd a{overflow-wrap:anywhere}
+.me-team-head,.me-empty{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.me-team-head select.input{width:auto;max-width:min(100%,365px);padding:9px 12px;height:auto}
+.me-team-head strong{font-size:14px;color:var(--text-secondary)}
+.me-team table{white-space:normal;border-collapse:collapse;table-layout:fixed;text-align:left;width:100%;margin-top:16px;font-size:14px}
+.me-team th,.me-team td{padding:14px 12px;vertical-align:middle;overflow-wrap:anywhere}
+.me-team th{color:var(--text-secondary);font-size:12px;background:#88888810}
+.me-team th:first-child{width:22%;border-radius:10px 0 0 10px}
+.me-team th:nth-child(2){width:30%}
+.me-team td:nth-child(2){font-weight:650}
+.me-team tr+tr{border-top:1px solid var(--border-color)}
+.me-count{border-radius:20px;padding:4px 10px;background:#325E9E12;font-size:12px;font-weight:700;white-space:nowrap}
+.me-empty{margin-top:14px}
+.me-id-grid,.me-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.student-profile-locked{border:1px solid var(--border-color);border-radius:14px;background:var(--bg-surface-2);padding:16px}
+.student-profile-locked h3{font-size:15px;margin:0 0 8px}
+.me-id-grid{margin:8px 0 0}
+.me-panel dd a:hover{text-underline-offset:4px}
+.me-page .me-hero-tags .me-tags h3{margin:0 0 9px}
+.me-page .me-team-head h2{flex-wrap:wrap}
+.me-page .me-team td{white-space:normal}
+.me-page .me-team td:last-child{font-size:13px;color:var(--text-secondary)}
+.me-id-grid dt{font-size:12px;color:var(--text-secondary)}
+.me-id-grid dd{font-weight:600;font-size:14px;margin:4px 0;overflow-wrap:anywhere}
+.me-edit-grid label{display:grid;gap:6px}
+.cp-limits{display:block;margin:0 0 16px;color:var(--text-secondary)}
+@container (max-width:760px){
+ .me-grid{grid-template-columns:1fr}
+ .me-hero-tags{padding:16px 18px}
+}
+@container (max-width:580px){
+ .me-team table,.me-team tbody,.me-team tr{display:block}
+ .me-team thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .me-team tr{padding:9px 0}
+ .me-team td{display:grid;grid-template-columns:92px 1fr;padding:4px 0;gap:8px}
+ .me-team td:before{content:attr(data-label);color:var(--text-secondary);font-size:12px;font-weight:600}
+ .me-team-head select.input{width:100%}
+ .me-top .btn svg{display:none}
+ .me-top .btn{padding:10px 12px}
+}
+@media(max-width:620px){.me-id-grid,.me-edit-grid,.me-grid{grid-template-columns:1fr}}

@@ -1,0 +1,3 @@
+package com.startupbridge.entity;
+import jakarta.persistence.*; import java.time.Instant;
+@Entity @Table(name="saved_searches") public class SavedSearch { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; @ManyToOne(optional=false) User user; @Column(nullable=false,length=500) String query; Instant createdAt=Instant.now(); public Long getId(){return id;} public User getUser(){return user;} public String getQuery(){return query;} public void setUser(User v){user=v;} public void setQuery(String v){query=v;} }

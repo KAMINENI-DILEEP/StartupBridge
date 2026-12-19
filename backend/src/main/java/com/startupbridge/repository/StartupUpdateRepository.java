@@ -1,0 +1,1 @@
+package com.startupbridge.repository; import com.startupbridge.entity.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface StartupUpdateRepository extends JpaRepository<StartupUpdate,Long>{ List<StartupUpdate> findByStartupOrderByCreatedAtDesc(Startup s); }

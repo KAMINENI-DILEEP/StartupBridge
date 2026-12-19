@@ -1,0 +1,142 @@
+/* Shared brand control */
+#appSidebar .sb-side-brand-home,#appSidebar .logo-switch{pointer-events:auto!important}
+#appSidebar .logo-switch{display:grid!important;align-items:center;justify-items:center;position:relative;cursor:pointer;border:none;padding:0;isolation:isolate;color:var(--text-primary);background:transparent}
+#appSidebar .logo-switch>*{grid-area:1/1;transition:opacity .17s ease;pointer-events:none}
+#appSidebar .logo-switch span{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg-surface-2);color:var(--text-primary);opacity:0;border:1px solid var(--border-color);border-radius:10px}
+#appSidebar .logo-switch svg{width:21px;height:21px}
+#appSidebar .logo-switch:is(:hover,:focus-visible) img{opacity:0!important}
+#appSidebar .logo-switch:is(:hover,:focus-visible) span{opacity:1!important}
+#appSidebar .logo-switch:focus-visible{outline:2px solid #5585C9;outline-offset:3px}
+.sidebar-collapsed .logo-switch svg{transform:scaleX(-1)}
+@media(hover:none){#appSidebar .logo-switch span{opacity:1!important}#appSidebar .logo-switch img{opacity:0!important}}
+@media(max-width:900px){#appSidebar .sb-rail-close{display:none!important}#appSidebar .logo-switch span{opacity:1!important}}
+/* Student workspace */
+.student-portal #appContent{max-width:1450px;margin-inline:auto;width:100%}
+.studio,.student-portal #appContent,.idea-composer,.ob-investor-card{--studio-red:#3360A1;--studio-tint:#F4F7FB;--studio-muted:var(--text-secondary,#616D7D)}
+html[data-theme=dark] :is(.studio,.student-portal #appContent,.idea-composer,.ob-investor-card){--studio-red:#A1BBE1;--studio-tint:#272C33}
+.studio-icon{display:inline-grid;vertical-align:middle;place-items:center;flex:none;width:42px;height:42px;background:var(--studio-tint,#ECF1F9);color:var(--studio-red,#3360A1);border-radius:13px}
+.studio-icon svg{width:21px;height:21px}
+:is(h1,h2)>.studio-icon{margin-right:12px}
+.studio-hero{display:flex;position:relative;align-items:center;overflow:hidden;padding:clamp(22px,3vw,38px);border-radius:22px;background:radial-gradient(ellipse at 92% 110%,#3A6EB8,transparent 60%),linear-gradient(115deg,#181B20 10%,#203C64);isolation:isolate}
+.studio-hero>div{max-width:68%}
+html body #appMain .studio-hero :is(h1,p),#appMain .studio-hero>div>span{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+.studio-hero>div>span{letter-spacing:.17em;font-size:11px;font-weight:750;text-transform:uppercase}
+#appMain .studio-hero h1{font-size:clamp(27px,3vw,38px);letter-spacing:-.045em;margin:7px 0 3px;line-height:1.14}
+.studio-hero .ev-actions{margin:21px 0 0}
+#appMain .studio-hero button.btn{background:#FFFFFF!important;color:#203D66!important;border:1px solid #FFFFFF!important;box-shadow:none!important;padding:10px 17px;min-height:40px}
+#appMain .studio-hero button.btn.secondary{color:white!important;background:#FFFFFF13!important;border-color:#FFFFFF55!important}
+.studio-orbit{position:absolute;right:4%;height:95%;width:31%;color:white;z-index:-1}
+.studio-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 30px}
+.studio-metrics button.panel{font:inherit;display:flex;gap:14px;padding:20px;text-align:left;align-items:center;background:var(--bg-surface);color:var(--text-primary);cursor:pointer;border:1px solid var(--border-color);transition:border-color .2s}
+.studio-metrics button:hover{border-color:var(--studio-red)}
+.studio-metrics button:nth-child(2) .studio-icon{color:#527EBC;background:#EFF4FA}
+.studio-metrics button:nth-child(3) .studio-icon{color:#203D67;background:#DEE7F4}
+.studio-metrics button span:nth-child(2){font-size:13px;font-weight:600}
+.studio-metrics strong{display:block;font-size:26px;line-height:1.2;margin-top:3px}
+.studio-metrics button span:last-child{margin-left:auto;color:var(--studio-muted);font-size:18px}
+.studio-heading,.studio-heading>div:first-child,.studio-meta,.studio-empty,.studio-search,.idea-intro,.iv-photo{display:flex;align-items:center;gap:14px}
+.studio-heading,.studio-meta{justify-content:space-between;flex-wrap:wrap}
+.studio-heading h2{margin:0;font-size:22px;letter-spacing:-.03em}
+.studio-heading p,.studio-empty p,.idea-intro p{margin:2px 0;font-size:14px;color:var(--text-secondary)}
+.studio-search{background:var(--bg-surface);padding:14px 18px;border:1px solid var(--border-color);border-radius:14px;margin:18px 0 8px}
+.studio-search:focus-within{border-color:var(--studio-red)}
+.studio-search svg{width:19px;height:19px}
+.studio-search input{flex:1;background:none;border:0;color:inherit;outline:none;font:inherit}
+.studio #cp-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));align-items:start}
+#appMain .studio-empty{grid-column:1/-1;padding:25px;flex-wrap:wrap;border:1px dashed var(--border-color)}
+.studio-empty>div{flex:1 1 220px}
+.studio-empty h2{margin:0}
+#appMain article.studio-card{border-radius:18px;padding:22px;margin:0}
+.studio-card[hidden]{display:none!important}
+.studio-card h2{margin:18px 0 4px;font-size:21px}
+.studio-card>p{margin:15px 0;max-height:210px;overflow:auto}
+.studio-skills{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.studio-skills span,.studio-meta>span{font-size:12px;font-weight:650;border-radius:8px;padding:5px 10px;background:var(--bg-surface-2)}
+.studio-meta>span{color:var(--studio-red);background:var(--studio-tint)}
+.studio-card>.ev-actions{border-top:1px solid var(--border-color);padding-top:15px;margin-bottom:0}
+.student-portal #appContent .btn,.idea-composer .btn,#obOverlay .ob-investor-card .btn{box-shadow:none!important;min-height:36px;border-radius:10px}
+.studio-rubric{background:var(--bg-surface);padding:20px;border:1px solid var(--border-color);border-radius:18px;margin:18px 0}
+.studio-rubric h2{margin:0}
+.studio-rubric>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px;margin-top:16px}
+.studio-rubric span{padding:12px;background:var(--bg-surface-2);border-radius:10px;font-size:13px}
+.studio-rubric b{display:block;color:var(--studio-red,#325E9E);margin-bottom:5px}
+.studio-chat .cp-chat{background:var(--bg-surface-2);border-radius:16px;padding:16px}
+.studio-chat .cp-chat article{width:fit-content;max-width:90%;padding:12px 18px;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:4px 16px 16px;margin-bottom:12px}
+.studio-message small{display:inline;margin-left:12px}
+.studio-chat form{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.studio-chat textarea,.studio-chat .cp-error{grid-column:1/-1}
+.studio-chat .cp-error:empty{display:none}
+.studio-chat button{grid-column:2}
+.student-portal .support-row{border-radius:12px;padding:16px;gap:12px}
+.student-portal .cp-project summary{background:var(--bg-surface-2);border-radius:12px;padding:14px;margin-block:12px}
+/* Idea editor and other workspace dialogs */
+#activeModal .modal-box:has(.cp-form){width:min(660px,94vw)!important;max-height:90dvh;overflow:auto;padding:clamp(18px,3vw,30px);border-radius:20px}
+#activeModal .modal-box:has(.idea-composer){width:min(710px,94vw)!important}
+#activeModal .modal-box:has(.cp-form) .modal-head{margin-bottom:14px;padding-bottom:0}
+.idea-intro,.idea-access,.iv-photo{padding:14px 16px;background:var(--bg-surface-2);border-radius:14px}
+.idea-intro{background:var(--studio-tint)}
+.idea-intro .studio-icon{background:var(--bg-surface)}
+.idea-intro p{font-size:13px}
+.idea-pair,.iv-pane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.idea-composer form{gap:15px;margin-bottom:0}
+.idea-composer label,.iv-pane label{display:grid;gap:7px;font-size:13px;font-weight:650;align-content:start}
+#activeModal .cp-form :is(input.input,select.select),#obOverlay .iv-pane :is(input.input,select.select){height:44px!important;min-height:40px!important;padding:9px 12px!important;width:100%;font-size:14px;font-weight:450}
+#activeModal .cp-form textarea,#obOverlay .iv-pane textarea{min-height:90px!important;padding:12px;line-height:1.5;resize:vertical;width:100%;font-size:14px;font-weight:400}
+.idea-composer small,.iv-photo small{font-weight:400;color:var(--text-secondary);font-size:12px}
+.idea-composer label small{text-align:right}
+.idea-access label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.idea-access .studio-icon{width:28px;height:28px}
+.idea-access .studio-icon svg{width:16px;height:16px}
+.idea-access select.select{max-width:210px;margin-left:auto}
+.idea-access small{display:block;margin-top:6px}
+.idea-composer footer{display:flex;gap:10px;justify-content:flex-end}
+#activeModal .cp-form .btn{box-shadow:none!important}
+/* Investor editor */
+#obOverlay .ob-investor-card{width:min(790px,95vw)!important;max-width:95vw!important;max-height:92dvh!important;display:flex!important;flex-direction:column;gap:10px;overflow:hidden;padding:clamp(16px,2.4vw,28px);border-radius:22px}
+#obOverlay .ob-investor-card .ob-body{overflow:auto;min-height:0;display:block;padding:0 5px 4px}
+#obOverlay .ob-investor-card .ob-notice{display:none}
+#obOverlay .ob-investor-card .ob-head{margin:0;padding:0 0 12px}
+#obOverlay .ob-investor-card .ob-foot{margin:0;padding:14px 0 0}
+#obOverlay .ob-investor-card .ob-foot>.flex{justify-content:flex-end}
+#obOverlay .ob-investor-card .ob-foot .btn{width:auto!important;min-width:100px;height:42px;padding-inline:20px}
+#obOverlay .ob-investor-card .ob-progress-bar{background:var(--studio-red)!important}
+.iv-nav{position:sticky;top:0;z-index:5;background:var(--bg-surface);display:flex;gap:5px;padding:6px 0 14px;flex-wrap:wrap}
+.iv-nav button{display:flex;gap:7px;align-items:center;justify-content:center;flex:1 1 auto;padding:10px 8px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:650;color:var(--text-secondary);cursor:pointer;background:var(--bg-surface-2)}
+.iv-nav button b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--bg-surface)}
+.iv-nav button[aria-pressed=true]{color:var(--studio-red);background:var(--studio-tint)}
+.iv-nav button[aria-pressed=true] b{background:#3360A1;color:#FFFFFF}
+.iv-pane[hidden],#invPhotoFileInput[hidden]{display:none!important}
+.iv-pane>*{min-width:0}
+.iv-full{grid-column:1/-1}
+.iv-photo{flex-wrap:wrap;padding:12px}
+.iv-photo small{display:block;margin-top:3px}
+.iv-photo button{margin-left:auto}
+#invPhotoPreviewBox{width:54px;height:54px;border-radius:50%;background:#3360A1;display:grid;place-items:center;color:white;font-weight:700;overflow:hidden}
+#invPhotoPreviewBox img{width:100%;height:100%;object-fit:cover}
+#invStagePills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#obOverlay #invStagePills button.primary{background:var(--studio-tint)!important;color:var(--studio-red)!important;border:1px solid var(--studio-red)!important}
+#obOverlay .iv-pane input:focus,#obOverlay .iv-pane textarea:focus,.idea-composer :is(input,textarea,select):focus{border-color:var(--studio-red)!important;box-shadow:0 0 0 3px var(--studio-tint)!important}
+@media(max-width:720px){
+ .studio-metrics{gap:7px;margin-bottom:20px}
+ .studio-metrics button.panel{display:block;padding:10px;font-size:12px}
+ .studio-metrics button span:nth-child(2){font-size:11px;display:block;margin-top:8px}
+ .studio-metrics button span:last-child{display:none}
+ .studio-metrics strong{font-size:22px}
+ .studio-hero>div{max-width:100%}
+ .studio-orbit{opacity:.2;right:-7%;width:48%}
+ .studio-heading{gap:4px}
+ .studio-heading h2{font-size:18px}
+ .studio-icon{width:35px;height:35px}
+ .idea-pair,.iv-pane{grid-template-columns:1fr;gap:12px}
+ .iv-nav{display:grid;grid-template-columns:1fr 1fr}
+ .iv-nav button{justify-content:flex-start;font-size:12px}
+ .idea-access select.select{max-width:100%}
+ .iv-photo button{margin-left:0}
+ #investorPortfolioRowsContainer .grid{grid-template-columns:1fr 1fr!important}
+ #obOverlay .ob-investor-card .ob-head p{display:none}
+}
+@media(prefers-reduced-motion:reduce){#appSidebar .logo-switch>*{transition:none}}
+.iv-link{font-size:13px;cursor:pointer}
+.iv-link[open]{flex:1 1 100%}
+.iv-link input{margin-top:8px}
+@media(max-width:540px){#obOverlay .iv-nav button{font-size:11px;padding-inline:4px}.iv-photo .iv-link{width:100%}}

@@ -1,0 +1,3 @@
+package com.startupbridge.entity;
+import jakarta.persistence.*;
+@Entity @Table(name="milestones") public class Milestone { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; @ManyToOne(optional=false) Startup startup; @Column(nullable=false,length=120) String title; boolean completed=false; Integer sortOrder=0; public Long getId(){return id;} public Startup getStartup(){return startup;} public String getTitle(){return title;} public boolean isCompleted(){return completed;} public Integer getSortOrder(){return sortOrder;} public void setStartup(Startup v){startup=v;} public void setTitle(String v){title=v;} public void setCompleted(boolean v){completed=v;} public void setSortOrder(Integer v){sortOrder=v;} }

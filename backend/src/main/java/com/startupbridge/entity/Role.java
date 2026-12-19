@@ -1,0 +1,1 @@
+package com.startupbridge.entity; public enum Role { ENTREPRENEUR, INVESTOR, STUDENT, ADMIN }
