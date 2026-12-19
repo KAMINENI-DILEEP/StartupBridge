@@ -4,7 +4,13 @@ StartupBridge is a student-led, AI-assisted web platform supporting startup idea
 
 ## Project status
 
-The December 2026 development snapshot is available as [StartupBridge_Source.zip](StartupBridge_Source.zip). The archive contains the frontend, backend, Java tests and database setup. Extract it before running the project. Individual source files are not yet tracked separately in this GitHub repository. It is intended for local development and evaluation; it has not been independently certified as production-ready. No real credentials, private account data, database contents or build artifacts are distributed.
+The December 2026 development snapshot is tracked directly in this repository. A downloadable [source snapshot](StartupBridge_Source.zip) is also available. The project is intended for local development and evaluation; it has not been independently certified as production-ready. Real credentials, private account data, database contents and build artifacts are excluded.
+
+## Repository structure
+
+- [frontend/](frontend/) — HTML, CSS and JavaScript interfaces.
+- [backend/](backend/) — Spring Boot application, configuration examples and Java tests.
+- [database/](database/) — database setup scripts.
 
 ## Features under development
 
@@ -21,7 +27,7 @@ Java 21, Spring Boot 3.5.5, Maven, Spring Security (session-based authentication
 ## Local setup
 
 1. Install Java 21, Maven and MySQL.
-2. Clone this repository, extract StartupBridge_Source.zip into a fresh directory, and start MySQL. The optional database setup is in `database/create-database.sql`.
+2. Clone this repository and start MySQL. The optional database setup is in `database/create-database.sql`.
 3. Copy `backend/.env.example` to `backend/.env` and configure your local database. To bootstrap your first admin, set the admin email, password and mobile number locally. Provide your own AI provider credentials only if needed. Leave email disabled for local testing.
 4. From the repository root, run:
 
