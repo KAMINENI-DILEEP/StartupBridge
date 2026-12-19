@@ -1,28 +1,12 @@
 # Contributing to StartupBridge
 
-Thank you for your interest in the project. We welcome constructive feedback, documentation suggestions and bug reports.
+Thank you for your interest. Bug reports, tests, documentation and focused improvements are welcome.
 
-## Current status
+- Search existing issues before reporting a problem. Include reproduction steps, expected and actual behavior, and environment details.
+- Never post passwords, API keys, tokens, real student identity documents or private messages.
+- Discuss substantial changes in an issue, work on a dedicated branch, and keep changes focused.
+- Explain the reason for your changes and how they were tested. Update documentation and submit a pull request.
+- Prioritize accessibility, privacy, authorization, validation and secure credential handling.
+- Test with synthetic data and a disposable local database. Communicate respectfully.
 
-The latest application source code is not yet published in this repository. Until then, contributions should focus on project documentation and clearly described feature suggestions. Please review the repository license before reusing or submitting code.
-
-## Reporting issues
-
-- Search existing issues before opening a new one.
-- Describe the problem, expected behavior and actual behavior.
-- Include reproduction steps and relevant environment details.
-- Use synthetic or anonymized examples. Never post passwords, API keys, tokens, student IDs or private messages.
-
-## Pull requests
-
-1. Discuss substantial changes in an issue first.
-2. Work on a dedicated branch and keep changes focused.
-3. Explain the reason for the change and how it was tested.
-4. Update relevant documentation and avoid unrelated edits.
-5. Submit a pull request for maintainer review.
-
-## Development principles
-
-Prioritize accessibility, clear user workflows, role-based access, validation, privacy and secure handling of credentials. Use demo data when testing identity verification and investment workflows.
-
-Keep all communication respectful and constructive. Report security vulnerabilities privately to the maintainer rather than posting exploit details in public issues.
+Report security vulnerabilities privately rather than publishing details in issues.

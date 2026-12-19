@@ -1,36 +1,49 @@
 # StartupBridge
 
-StartupBridge is a student-led project for supporting the journey from an initial startup idea to team collaboration, business validation and investor discovery.
+StartupBridge is a student-led, AI-assisted web platform supporting startup idea development, collaboration, evaluation and investor discovery.
 
 ## Project status
 
-This repository currently contains project documentation. The latest application source code has not yet been published here. The capabilities below describe the project design and are not a claim that every feature is available in this repository.
+This repository currently contains project documentation. A sanitized December 2026 development snapshot has been prepared for publication; the application source is not yet published here. It is intended for local development and evaluation; it has not been independently certified as production-ready. No real credentials, private account data, database contents or build artifacts are distributed.
 
-## Project design
+## Features under development
 
-- Student portal: idea submission, team invitations and collaboration, and AI-assisted identity verification.
-- Idea evaluation: structured feedback on originality, problem validation, technical feasibility, customer validation and business feasibility. Demonstration and official evaluation flows are intended to remain distinct.
-- Entrepreneur portal: manage startup proposals and submit them for administrator review.
-- Investor portal: discover approved startups and submit investment requests.
-- Administration: review submissions, manage access and support requests.
-- Messaging: collaboration between authorized users.
+- Student portal for ideas, team invitations, identity verification and collaboration.
+- Structured AI-assisted idea assessment and readiness feedback.
+- Entrepreneur and investor workflows for startup proposals, discovery and investment requests.
+- Administrator review, platform management and support workflows.
+- Messaging, account management and responsive web interfaces.
 
-## Intended technology stack
+## Technology
 
-Java, Spring Boot, MySQL, HTML, CSS, JavaScript, JWT authentication and Gemini AI integration.
+Java 21, Spring Boot 3.5.5, Maven, Spring Security (session-based authentication), MySQL, HTML, CSS and JavaScript. AI features use configurable providers; see the backend configuration. The provided development snapshot includes automated Java tests.
 
-## Getting started
+## Local setup
 
-Installation and configuration instructions will be finalized after the current source code is published and tested. Do not use production credentials or real student identity documents in development or demos.
+1. Install Java 21, Maven and MySQL.
+2. Once the application source is published, clone this repository and start MySQL. The optional database setup is in `database/create-database.sql`.
+3. Copy `backend/.env.example` to `backend/.env` and configure your local database. To bootstrap your first admin, set the admin email, password and mobile number locally. Provide your own AI provider credentials only if needed. Leave email disabled for local testing.
+4. From the repository root, run:
+
+   ```bash
+   cd backend
+   mvn spring-boot:run
+   ```
+
+5. Open http://localhost:8080/ in your browser. For a basic health check, open http://localhost:8080/actuator/health.
+
+Run `mvn test` from `backend/` using a disposable development environment. The source was not executed as part of publication; verify setup and behavior before relying on it.
+
+## Security
+
+This is a development configuration. Do not expose it directly to the internet: review CSRF handling, secure cookies, database TLS, provider credentials, uploads and role-based access before production deployment. Never use actual student documents or personal data in public demos or issues. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. Feedback is welcome through GitHub issues; please avoid posting private information or secrets.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and documentation suggestions are welcome.
 
 ## License
 
-A license has not yet been selected. Public visibility alone does not grant permission to reuse or redistribute the code.
+Original project code is distributed under the MIT License; third-party dependencies and assets remain subject to their respective terms. See [LICENSE](LICENSE).
 
-## Maintainer
-
-[Kamineni Dileep](https://github.com/KAMINENI-DILEEP)
+Maintainer: [Kamineni Dileep](https://github.com/KAMINENI-DILEEP).

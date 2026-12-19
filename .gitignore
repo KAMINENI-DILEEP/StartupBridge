@@ -1,0 +1,22 @@
+# Never commit credentials or runtime data
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.log
+**/target/
+**/uploads/
+**/node_modules/
+**/__pycache__/
+.venv/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
