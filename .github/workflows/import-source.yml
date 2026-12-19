@@ -1,0 +1,55 @@
+name: Import reviewed source snapshot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.repository == 'KAMINENI-DILEEP/StartupBridge' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify and extract reviewed source
+        run: |
+          git show 550260babe1e9f3f6632f925aa9420ffb4a46342:StartupBridge_Source.zip > /tmp/reviewed-source.zip
+          cmp /tmp/reviewed-source.zip StartupBridge_Source.zip
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import stat
+          allowed = {'frontend', 'backend', 'database'}
+          with ZipFile('/tmp/reviewed-source.zip') as archive:
+              files = [i for i in archive.infolist() if not i.is_dir()]
+              selected = []
+              for item in files:
+                  path = PurePosixPath(item.filename)
+                  if path.is_absolute() or '..' in path.parts or chr(92) in item.filename or stat.S_ISLNK(item.external_attr >> 16):
+                      raise ValueError('Unsafe archive entry')
+                  if path.parts[0] not in allowed:
+                      continue
+                  if any(p == '.git' or (p.startswith('.env') and p != '.env.example') for p in path.parts):
+                      raise ValueError('Unexpected sensitive path')
+                  selected.append(item)
+              if {PurePosixPath(i.filename).parts[0] for i in selected} != allowed:
+                  raise ValueError('Expected source folders not found')
+              for item in selected:
+                  dest = Path(item.filename)
+                  if dest.exists():
+                      raise ValueError('Refusing to overwrite existing file')
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(archive.read(item))
+              print(f'Extracted {len(selected)} reviewed source files')
+          PY
+      - name: Commit reviewed source files
+        run: |
+          git add -- frontend backend database
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Track reviewed StartupBridge source files'
+          git push origin HEAD:main
